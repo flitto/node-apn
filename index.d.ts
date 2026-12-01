@@ -136,8 +136,8 @@ export class Provider extends EventEmitter {
    * Set an info logger, and optionally an errorLogger to separately log errors.
    *
    * In order to log, these functions must have a property '.enabled' that is true.
-   * (The default logger uses the npm 'debug' module which sets '.enabled'
-   * based on the DEBUG environment variable)
+   * (The default logger uses Node's util.debuglog('apn') which sets '.enabled'
+   * based on the NODE_DEBUG environment variable, e.g. NODE_DEBUG=apn)
    */
   setLogger(logger: (msg: string) => void, errorLogger?: (msg: string) => void): Promise<Responses>
 
@@ -160,8 +160,8 @@ export class MultiProvider extends EventEmitter {
    * Set an info logger, and optionally an errorLogger to separately log errors.
    *
    * In order to log, these functions must have a property '.enabled' that is true.
-   * (The default logger uses the npm 'debug' module which sets '.enabled'
-   * based on the DEBUG environment variable)
+   * (The default logger uses Node's util.debuglog('apn') which sets '.enabled'
+   * based on the NODE_DEBUG environment variable, e.g. NODE_DEBUG=apn)
    */
   setLogger(logger: (msg: string) => void, errorLogger?: (msg: string) => void): Promise<Responses>
 
