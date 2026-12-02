@@ -1,7 +1,7 @@
 {
   "name": "node-apn-flitto",
   "description": "An interface to the Apple Push Notification service for Node.js by Flitto",
-  "version": "4.3.0",
+  "version": "4.4.0",
   "author": "Flitto",
   "keywords": [
     "apple",
@@ -32,8 +32,7 @@
   },
   "homepage": "https://github.com/flitto/node-apn#readme",
   "dependencies": {
-    "jsonwebtoken": "^9.0.3",
-    "node-forge": "^1.4.0"
+    "node-forge": "^1.4.4"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

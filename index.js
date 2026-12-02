@@ -1,21 +1,22 @@
 const http2 = require('http2')
-const debug = require('debug')
+const { debuglog } = require('util')
 
-debug.log = console.log.bind(console)
+// NODE_DEBUG=apn 으로 활성화. 외부 debug 패키지 없이 .enabled 를 지원하는 코어 로거 사용
+const logger = debuglog('apn')
 
 const credentials = require('./lib/credentials')({
-  logger: debug,
+  logger,
 })
 
 const config = require('./lib/config')({
-  logger: debug,
+  logger,
   prepareCertificate: credentials.certificate,
   prepareToken: credentials.token,
   prepareCA: credentials.ca,
 })
 
 const Client = require('./lib/client')({
-  logger: debug,
+  logger,
   config,
   http2,
 })
@@ -25,12 +26,12 @@ const MultiClient = require('./lib/multiclient')({
 })
 
 const Provider = require('./lib/provider')({
-  logger: debug,
+  logger,
   Client,
 })
 
 const MultiProvider = require('./lib/provider')({
-  logger: debug,
+  logger,
   Client: MultiClient,
 })
 
